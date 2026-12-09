@@ -1,38 +1,50 @@
-# Personal Portfolio
+# Redhwan Adel — Portfolio
 
-The source code for my personal portfolio website, published with GitHub Pages.
+Personal portfolio website for **Redhwan Adel**, a Full-Stack .NET Developer focused on ASP.NET Core, Angular, SQL, and maintainable web applications.
 
-## Overview
+🌐 **Live website:** https://redhwanadel.github.io/
 
-A responsive Arabic, right-to-left portfolio introducing my work as a full-stack web developer and presenting selected projects, technical skills, and contact information.
+## Pages
 
+- `index.html` — Main portfolio, profile, selected projects, technical skills, and contact links.
+- `yemenschools.html` — YemenSchools project case study.
+  
 ## Built with
 
 - HTML5
 - CSS3
-- JavaScript
+- Vanilla JavaScript
 - Google Fonts
 
-## Repository structure
+## Project structure
 
 ```text
 .
-├── images/       # Portfolio and project images
-├── index.html    # Main portfolio page
-├── slidedr.html  # Additional project presentation page
-└── style.css     # Main stylesheet
+├── images/
+│   ├── CV-Redhwan.pdf
+│   ├── freeLink.png
+│   ├── ecommerce.jpg
+│   ├── yemenSchool.jpg
+│   └── yemenschool/
+├── index.html
+├── yemenschools.html
+├── style.css
+├── script.js
+└── README.md
 ```
 
 ## Run locally
 
-Clone the repository and open `index.html` in a browser, or serve the directory with any static web server.
+Open `index.html` in a browser or serve this directory using any static web server.
 
 ## Deployment
 
-The repository name follows the GitHub Pages user-site convention:
+This repository uses the GitHub Pages user-site naming convention. Updates pushed to the `main` branch are published at:
 
-`https://redhwanadel.github.io/`
+https://redhwanadel.github.io/
 
 ## Contact
 
-See the contact section on the portfolio website for current contact details.
+- GitHub: https://github.com/RedhwanAdel
+- LinkedIn: https://www.linkedin.com/in/redhwan-adel-14376328b
+- Email: redhwan.adel96@gmail.com
