@@ -303,6 +303,20 @@ const portfolioMessages = {
   }
 };
 
+const portfolioOriginalValues = new WeakMap();
+
+function rememberPortfolioValue(element, key, value) {
+  let values = portfolioOriginalValues.get(element);
+  if (!values) {
+    values = {};
+    portfolioOriginalValues.set(element, values);
+  }
+  if (!Object.prototype.hasOwnProperty.call(values, key)) {
+    values[key] = value;
+  }
+  return values[key];
+}
+
 function applyPortfolioLanguage(language) {
   const locale = language === "ar" ? "ar" : "en";
   const dictionary = portfolioMessages[locale] || {};
@@ -310,28 +324,49 @@ function applyPortfolioLanguage(language) {
   document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const useHTML = element.hasAttribute("data-i18n-html");
+    const property = useHTML ? "html" : "text";
+    const original = rememberPortfolioValue(
+      element,
+      property,
+      useHTML ? element.innerHTML : element.textContent
+    );
     const value = dictionary[element.dataset.i18n];
-    if (value === undefined) return;
-    if (element.hasAttribute("data-i18n-html")) element.innerHTML = value;
-    else element.textContent = value;
+
+    if (locale === "ar" && value !== undefined) {
+      if (useHTML) element.innerHTML = value;
+      else element.textContent = value;
+    } else if (locale === "en") {
+      if (useHTML) element.innerHTML = original;
+      else element.textContent = original;
+    }
   });
 
   document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const original = rememberPortfolioValue(element, "alt", element.getAttribute("alt") || "");
     const value = dictionary[element.dataset.i18nAlt];
-    if (value !== undefined) element.setAttribute("alt", value);
+    if (locale === "ar" && value !== undefined) element.setAttribute("alt", value);
+    else if (locale === "en") element.setAttribute("alt", original);
   });
+
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const original = rememberPortfolioValue(element, "aria-label", element.getAttribute("aria-label") || "");
     const value = dictionary[element.dataset.i18nAriaLabel];
-    if (value !== undefined) element.setAttribute("aria-label", value);
+    if (locale === "ar" && value !== undefined) element.setAttribute("aria-label", value);
+    else if (locale === "en") element.setAttribute("aria-label", original);
   });
+
   document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+    const original = rememberPortfolioValue(element, "content", element.getAttribute("content") || "");
     const value = dictionary[element.dataset.i18nContent];
-    if (value !== undefined) element.setAttribute("content", value);
+    if (locale === "ar" && value !== undefined) element.setAttribute("content", value);
+    else if (locale === "en") element.setAttribute("content", original);
   });
 
   document.querySelectorAll("[data-language-toggle]").forEach((button) => {
     button.setAttribute("aria-pressed", String(locale === "ar"));
   });
+
   try {
     localStorage.setItem("portfolio-language", locale);
   } catch {
