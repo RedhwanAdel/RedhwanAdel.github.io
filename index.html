@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Redhwan Adel is a software developer working with .NET, Angular, data systems, AI workflows, and search engineering.">
-  <meta property="og:title" content="Redhwan Adel — Software Developer">
-  <meta property="og:description" content="Selected software projects in .NET, Angular, AI workflows, and search engineering.">
+  <meta name="description" content="Redhwan Adel is a software developer working with .NET, Angular, data systems, AI workflows, and search engineering." data-i18n-content="meta.home.description">
+  <meta property="og:title" content="Redhwan Adel — Software Developer" data-i18n-content="meta.home.ogTitle">
+  <meta property="og:description" content="Selected software projects in .NET, Angular, AI workflows, and search engineering." data-i18n-content="meta.home.ogDescription">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://redhwanadel.github.io/">
-  <title>Redhwan Adel — Software Developer | .NET, Angular &amp; Search</title>
+  <title data-i18n="meta.home.title">Redhwan Adel — Software Developer | .NET, Angular &amp; Search</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
   <header class="site-header">
     <div class="nav-shell">
-      <a class="wordmark" href="#home" aria-label="Redhwan Adel, home"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a>
-        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="wordmark" href="#home" aria-label="Redhwan Adel, home" data-i18n-aria-label="nav.homeLabel"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-i18n-aria-label="nav.menuOpen"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainLabel">
+        <a href="#work" data-i18n="nav.work">Work</a><a href="#skills" data-i18n="nav.skills">Skills</a><a href="#about" data-i18n="nav.about">About</a>
+        <a class="nav-contact" href="#contact"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">↗</span></a>
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to Arabic" data-i18n-aria-label="nav.languageLabel" aria-pressed="false">العربية</button>
       </nav>
     </div>
   </header>
@@ -28,89 +29,95 @@
   <main id="main">
     <section class="hero page-shell" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> SOFTWARE DEVELOPER · YEMEN</p>
-        <h1 id="hero-title">I build software<br>for <em>real work.</em></h1>
-        <p class="hero-summary">I’m Redhwan, a software developer focused on .NET and Angular. I build full-stack applications and have been developing practical AI and search systems with Python, OpenSearch, and language model tools.</p>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> <span data-i18n="home.eyebrow">SOFTWARE DEVELOPER · YEMEN</span></p>
+        <h1 id="hero-title" data-i18n="home.heroTitle" data-i18n-html>I build software<br>for <em>real work.</em></h1>
+        <p class="hero-summary" data-i18n="home.heroSummary">I’m Redhwan, a software developer focused on .NET and Angular. I build full-stack applications and have been developing practical AI and search systems with Python, OpenSearch, and language model tools.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-          <a class="quiet-link" href="https://github.com/RedhwanAdel" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="#work"><span data-i18n="home.exploreWork">Explore selected work</span> <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href="https://github.com/RedhwanAdel" target="_blank" rel="noopener noreferrer"><span data-i18n="home.githubProfile">GitHub profile</span> <span aria-hidden="true">↗</span></a>
         </div>
-        <ul class="hero-social" aria-label="Professional links">
+        <ul class="hero-social" aria-label="Professional links" data-i18n-aria-label="home.professionalLinks">
           <li><a href="https://www.linkedin.com/in/redhwan-adel-14376328b" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href="mailto:redhwan.adel96@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:redhwan.adel96@gmail.com"><span data-i18n="common.emailLabel">Email</span> <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
-      <aside class="hero-aside" aria-label="Technical focus">
-        <div class="aside-top"><span>HOW I WORK</span><span class="aside-index">01—04</span></div>
+      <aside class="hero-aside" aria-label="Technical focus" data-i18n-aria-label="home.technicalFocus">
+        <div class="aside-top"><span data-i18n="home.focusLabel">HOW I WORK</span><span class="aside-index">01—04</span></div>
         <ol class="focus-list">
-          <li><span class="focus-number">01</span><span><strong>Product workflows</strong><small>Full-stack apps for people and teams</small></span></li>
-          <li><span class="focus-number">02</span><span><strong>Backend systems</strong><small>.NET APIs, data models, integrations</small></span></li>
-          <li><span class="focus-number">03</span><span><strong>Search &amp; retrieval</strong><small>OpenSearch, embeddings, RAG workflows</small></span></li>
-          <li><span class="focus-number">04</span><span><strong>Useful AI</strong><small>LLM-backed search and SQL assistance</small></span></li>
+          <li><span class="focus-number">01</span><span><strong data-i18n="home.focus1Title">Product workflows</strong><small data-i18n="home.focus1Text">Full-stack apps for people and teams</small></span></li>
+          <li><span class="focus-number">02</span><span><strong data-i18n="home.focus2Title">Backend systems</strong><small data-i18n="home.focus2Text">.NET APIs, data models, integrations</small></span></li>
+          <li><span class="focus-number">03</span><span><strong data-i18n="home.focus3Title">Search &amp; retrieval</strong><small data-i18n="home.focus3Text">OpenSearch, embeddings, RAG workflows</small></span></li>
+          <li><span class="focus-number">04</span><span><strong data-i18n="home.focus4Title">Useful AI</strong><small data-i18n="home.focus4Text">LLM-backed search and SQL assistance</small></span></li>
         </ol>
-        <div class="aside-foot"><span class="availability-dot"></span> OPEN TO JUNIOR SOFTWARE DEVELOPER ROLES</div>
+        <div class="aside-foot"><span class="availability-dot"></span> <span data-i18n="home.availability">OPEN TO JUNIOR SOFTWARE DEVELOPER ROLES</span></div>
       </aside>
-      <a class="hero-scroll" href="#work" aria-label="Scroll to selected projects">SCROLL TO WORK <span aria-hidden="true">↓</span></a>
+      <a class="hero-scroll" href="#work"><span data-i18n="home.scroll">SCROLL TO WORK</span> <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="work-section" id="work" aria-labelledby="work-title">
       <div class="page-shell section-shell">
         <div class="section-heading">
-          <div><p class="section-kicker">SELECTED PROJECTS <span>01 / 03</span></p><h2 id="work-title">Built to solve<br><em>specific problems.</em></h2></div>
-          <p class="section-intro">A selection of full-stack products and engineering experiments. Each project links to its source; demos are shown only where a public demo is available.</p>
+          <div><p class="section-kicker"><span data-i18n="work.kicker">SELECTED PROJECTS</span> <span data-i18n="work.count">01 / 03</span></p><h2 id="work-title" data-i18n="work.title" data-i18n-html>Built to solve<br><em>specific problems.</em></h2></div>
+          <p class="section-intro" data-i18n="work.intro">A selection of full-stack products and engineering experiments. Each project links to its source; demos are shown only where a public demo is available.</p>
         </div>
 
         <article class="flagship project-card" aria-labelledby="yemen-title">
-          <a class="flagship-image" href="https://github.com/RedhwanAdel/YemenSchoolsV2" target="_blank" rel="noopener noreferrer" aria-label="View YemenSchoolsV2 source on GitHub">
-            <img src="images/yemenSchool.jpg" alt="YemenSchools school directory interface" loading="lazy" width="1200" height="700">
-            <span class="image-label">FLAGSHIP PROJECT · EDUCATION SOFTWARE</span>
-          </a>
+          <a class="flagship-image" href="projects/yemen-schools/" aria-label="View YemenSchools case study" data-i18n-aria-label="yemen.homeCaseLink"><img src="images/yemenSchool.jpg" alt="YemenSchools school directory interface" data-i18n-alt="yemen.coverAlt" loading="lazy" width="1200" height="700"><span class="image-label" data-i18n="work.yemen.overline">FLAGSHIP PROJECT · EDUCATION SOFTWARE</span></a>
           <div class="flagship-content">
-            <div class="project-overline"><span>01</span><span>FULL-STACK PLATFORM</span></div>
-            <h3 id="yemen-title">YemenSchoolsV2</h3>
-            <p>A school management platform organized around real academic workflows. Its Angular client connects to a layered ASP.NET Core API for school records, students, parents, teachers, attendance, marks, reports, and messaging.</p>
-            <p class="engineering-note"><strong>Engineering focus</strong> The backend separates API, application, domain, and persistence concerns. MediatR handlers and FluentValidation support application requests; EF Core manages SQL Server data and migrations. SignalR powers authenticated messaging and presence hubs.</p>
-            <ul class="feature-list"><li>Academic years, stages, grades, sections, and subjects</li><li>Attendance, marks, parent views, dashboards, and PDF reports</li><li>Identity-backed sign-in with cookie authentication</li><li>English and Arabic (Yemen) localization configuration</li></ul>
-            <div class="project-bottom"><div class="tag-list"><span>.NET 8</span><span>Angular 18</span><span>EF Core</span><span>SQL Server</span><span>SignalR</span></div><a class="project-link" href="https://github.com/RedhwanAdel/YemenSchoolsV2" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div>
+            <div class="project-overline"><span>01</span><span data-i18n="work.yemen.overline">FULL-STACK PLATFORM</span></div>
+            <h3 id="yemen-title" data-i18n="work.yemen.title">YemenSchoolsV2</h3>
+            <p data-i18n="work.yemen.summary">A school management platform organized around real academic workflows. Its Angular client connects to a layered ASP.NET Core API.</p>
+            <p class="engineering-note"><strong data-i18n="work.yemen.engineeringLabel">Engineering focus</strong> <span data-i18n="work.yemen.engineering">MediatR handlers and FluentValidation support application requests; EF Core manages SQL Server data and migrations. SignalR powers authenticated messaging and presence hubs.</span></p>
+            <ul class="feature-list"><li data-i18n="work.yemen.feature1">Academic years, stages, grades, sections, and subjects</li><li data-i18n="work.yemen.feature2">Attendance, marks, parent views, dashboards, and reports</li><li data-i18n="work.yemen.feature3">Identity-backed sign-in with cookie authentication</li><li data-i18n="work.yemen.feature4">English and Arabic (Yemen) localization configuration</li></ul>
+            <div class="project-bottom"><div class="tag-list" aria-label="Technologies" data-i18n-aria-label="common.technology"><span dir="ltr">ASP.NET Core 8</span><span dir="ltr">Angular 18</span><span dir="ltr">EF Core</span><span dir="ltr">SQL Server</span><span dir="ltr">SignalR</span></div><div class="project-actions"><a class="project-link" href="projects/yemen-schools/"><span data-i18n="common.viewCase">View case study</span> <span aria-hidden="true">↗</span></a><a class="repository-link" href="https://github.com/RedhwanAdel/YemenSchoolsV2" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a></div></div>
+          </div>
+        </article>
+
+        <article class="project-highlight project-card" aria-labelledby="python-title">
+          <div class="project-highlight-copy">
+            <div class="project-overline"><span>02</span><span data-i18n="work.python.overline">PYTHON · SCHEMA RETRIEVAL</span></div>
+            <h3 id="python-title" data-i18n="work.python.title">Agentic Text-to-SQL</h3>
+            <p data-i18n="work.python.summary">A Python agent retrieves database schema with Chroma, generates and validates read-only SQL, and uses a reflection loop to recover from query errors.</p>
+            <div class="tag-list" aria-label="Technologies" data-i18n-aria-label="common.technology"><span dir="ltr">Python</span><span dir="ltr">LangGraph</span><span dir="ltr">Chroma</span><span dir="ltr">MCP</span><span dir="ltr">Streamlit</span></div>
+            <div class="project-actions"><a class="project-link" href="projects/python-text-to-sql/"><span data-i18n="work.python.caseLink">View case study</span> <span aria-hidden="true">↗</span></a><a class="repository-link" href="https://github.com/RedhwanAdel/text2sql-agent/tree/security/m8ven-remediation" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="project-preview" aria-label="Text-to-SQL processing pipeline" data-i18n-aria-label="work.python.diagramLabel">
+            <p class="preview-label" data-i18n="work.python.diagramLabel">QUESTION TO RESULT</p>
+            <div class="preview-flow"><span data-i18n="work.python.diagram1">Natural-language question</span><i aria-hidden="true">→</i><span data-i18n="work.python.diagram2">Schema retrieval</span><i aria-hidden="true">→</i><span data-i18n="work.python.diagram3">SQL generation</span><i aria-hidden="true">→</i><span data-i18n="work.python.diagram4">Validate &amp; execute</span></div>
+            <div class="preview-foot"><span>LangGraph</span><span>·</span><span data-i18n="work.python.previewMcp">MCP tools</span><span>·</span><span>SQLGlot</span></div>
           </div>
         </article>
 
         <div class="project-grid">
           <article class="project-card project-text">
-            <div class="project-overline"><span>02</span><span>TEXT-TO-SQL · .NET</span></div><h3>Text2SqlAgent</h3>
-            <p>An ASP.NET Core API that retrieves relevant database schema context, generates SQL, checks it with a safety guard, executes it, and summarizes returned rows. Database tools are also exposed through MCP.</p>
-            <div class="tag-list"><span>C#</span><span>.NET 10</span><span>OpenSearch</span><span>MCP</span><span>Ollama / OpenRouter</span></div>
-            <a class="project-link" href="https://github.com/RedhwanAdel/Text2SqlAgent" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            <div class="project-overline"><span>03</span><span data-i18n="work.dotnet.overline">TEXT-TO-SQL · .NET</span></div><h3 data-i18n="work.dotnet.title">Text2SqlAgent</h3>
+            <p data-i18n="work.dotnet.description">An ASP.NET Core API that retrieves relevant database schema context, generates SQL, checks it with a safety guard, executes it, and summarizes returned rows. Database tools are also exposed through MCP.</p>
+            <div class="tag-list"><span dir="ltr">C#</span><span dir="ltr">.NET 10</span><span dir="ltr">OpenSearch</span><span dir="ltr">MCP</span><span dir="ltr">Ollama / OpenRouter</span></div>
+            <a class="project-link" href="https://github.com/RedhwanAdel/Text2SqlAgent" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="project-card project-text">
-            <div class="project-overline"><span>03</span><span>TEXT-TO-SQL · PYTHON</span></div><h3>Agentic Text-to-SQL</h3>
-            <p>A Python agent retrieves database schema with Chroma, generates and validates read-only SQL, and uses a reflection loop to recover from query errors. A Streamlit UI shows each attempt; database tools are available through an MCP server.</p>
-            <div class="tag-list"><span>Python</span><span>LangGraph</span><span>Chroma</span><span>MCP</span><span>Streamlit</span></div>
-            <a class="project-link" href="https://github.com/RedhwanAdel/text2sql-agent" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            <div class="project-overline"><span>04</span><span data-i18n="work.smart.overline">ENTERPRISE SEARCH MVP</span></div><h3 data-i18n="work.smart.title">SmartSearchSystem</h3>
+            <p data-i18n="work.smart.description">A search MVP over SQL Server archive records. It combines BM25 and kNN results in the application, uses an LLM to interpret query filters, and supports general search plus questions about an individual record.</p>
+            <div class="tag-list"><span dir="ltr">ASP.NET Core 10</span><span dir="ltr">OpenSearch</span><span dir="ltr">Ollama</span><span dir="ltr">SQL Server</span></div>
+            <a class="project-link" href="https://github.com/RedhwanAdel/SmartSearchSystem" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="project-card project-text">
-            <div class="project-overline"><span>04</span><span>ENTERPRISE SEARCH MVP</span></div><h3>SmartSearchSystem</h3>
-            <p>A search MVP over SQL Server archive records. It combines BM25 and kNN results in the application, uses an LLM to interpret query filters, and supports general search plus questions about an individual record.</p>
-            <div class="tag-list"><span>ASP.NET Core 10</span><span>OpenSearch</span><span>Ollama</span><span>SQL Server</span></div>
-            <a class="project-link" href="https://github.com/RedhwanAdel/SmartSearchSystem" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            <div class="project-overline"><span>05</span><span data-i18n="work.arabic.overline">ARABIC SEARCH</span></div><h3 data-i18n="work.arabic.title">ArabicKnowledgeSearch</h3>
+            <p data-i18n="work.arabic.description">An Arabic article search app with OpenSearch full-text, semantic and hybrid retrieval, plus fuzzy matching, autocomplete, and similar-article lookup. Ollama generates article embeddings from SQL Server data.</p>
+            <div class="tag-list"><span dir="ltr">ASP.NET Core 10</span><span dir="ltr">OpenSearch</span><span dir="ltr">Arabic analyzer</span><span dir="ltr">Ollama</span></div>
+            <a class="project-link" href="https://github.com/RedhwanAdel/ArabicKnowledgeSearch" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="project-card project-text">
-            <div class="project-overline"><span>05</span><span>ARABIC SEARCH</span></div><h3>ArabicKnowledgeSearch</h3>
-            <p>An Arabic article search app with OpenSearch full-text, semantic and hybrid retrieval, plus fuzzy matching, autocomplete, and similar-article lookup. Ollama generates article embeddings from SQL Server data.</p>
-            <div class="tag-list"><span>ASP.NET Core 10</span><span>OpenSearch</span><span>Arabic analyzer</span><span>Ollama</span></div>
-            <a class="project-link" href="https://github.com/RedhwanAdel/ArabicKnowledgeSearch" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            <div class="project-overline"><span>06</span><span data-i18n="work.freelink.overline">COLLABORATION APP</span></div><h3 data-i18n="work.freelink.title">FreeLink</h3>
+            <p data-i18n="work.freelink.description">A full-stack member and account management app with JWT bearer authentication and Cloudinary photo integration, built around an ASP.NET Core API and Angular client.</p>
+            <div class="tag-list"><span dir="ltr">ASP.NET Core 9</span><span dir="ltr">Angular 20</span><span dir="ltr">SQL Server</span><span dir="ltr">Cloudinary</span></div>
+            <a class="project-link" href="https://github.com/RedhwanAdel/FreeLink" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="project-card project-text">
-            <div class="project-overline"><span>06</span><span>COLLABORATION APP</span></div><h3>FreeLink</h3>
-            <p>A full-stack member and account management app with JWT bearer authentication and Cloudinary photo integration, built around an ASP.NET Core API and Angular client.</p>
-            <div class="tag-list"><span>ASP.NET Core 9</span><span>Angular 20</span><span>SQL Server</span><span>Cloudinary</span></div>
-            <a class="project-link" href="https://github.com/RedhwanAdel/FreeLink" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="project-card project-text">
-            <div class="project-overline"><span>07</span><span>ECOMMERCE</span></div><h3>E-Commerce Platform</h3>
-            <p>A commerce application with API areas for accounts, administration, products, carts, orders, and payments. The Angular client includes Stripe.js integration; Docker Compose provides Redis for local development.</p>
-            <div class="tag-list"><span>ASP.NET Core 8</span><span>Angular 18</span><span>EF Core</span><span>Redis</span><span>Stripe.js</span></div>
-            <a class="project-link" href="https://github.com/RedhwanAdel/ecmmerce" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            <div class="project-overline"><span>07</span><span data-i18n="work.ecommerce.overline">ECOMMERCE</span></div><h3 data-i18n="work.ecommerce.title">E-Commerce Platform</h3>
+            <p data-i18n="work.ecommerce.description">A commerce application with API areas for accounts, administration, products, carts, orders, and payments. The Angular client includes Stripe.js integration; Docker Compose provides Redis for local development.</p>
+            <div class="tag-list"><span dir="ltr">ASP.NET Core 8</span><span dir="ltr">Angular 18</span><span dir="ltr">EF Core</span><span dir="ltr">Redis</span><span dir="ltr">Stripe.js</span></div>
+            <a class="project-link" href="https://github.com/RedhwanAdel/ecmmerce" target="_blank" rel="noopener noreferrer"><span data-i18n="work.repository">View repository</span> <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
@@ -118,31 +125,32 @@
 
     <section class="skills-section" id="skills" aria-labelledby="skills-title">
       <div class="page-shell section-shell">
-        <div class="section-heading compact-heading"><div><p class="section-kicker">TOOLS &amp; TECHNOLOGIES <span>02 / 03</span></p><h2 id="skills-title">A practical<br><em>engineering toolkit.</em></h2></div><p class="section-intro">Skills below are drawn from the frameworks, libraries, and services in my public project source.</p></div>
+        <div class="section-heading compact-heading"><div><p class="section-kicker"><span data-i18n="skills.kicker">TOOLS &amp; TECHNOLOGIES</span> <span data-i18n="skills.count">02 / 03</span></p><h2 id="skills-title" data-i18n="skills.title" data-i18n-html>A practical<br><em>engineering toolkit.</em></h2></div><p class="section-intro" data-i18n="skills.intro">Skills below are drawn from the frameworks, libraries, and services in my public project source.</p></div>
         <div class="skills-list">
-          <div class="skill-row"><h3>Languages</h3><p><span>C#</span><span>TypeScript</span><span>Python</span><span>JavaScript</span></p></div>
-          <div class="skill-row"><h3>Backend</h3><p><span>.NET / ASP.NET Core</span><span>Entity Framework Core</span><span>Dapper</span><span>MediatR</span><span>FluentValidation</span><span>REST APIs</span></p></div>
-          <div class="skill-row"><h3>Frontend</h3><p><span>Angular</span><span>Angular Material</span><span>Bootstrap</span><span>Tailwind CSS</span><span>HTML</span><span>CSS</span></p></div>
-          <div class="skill-row"><h3>Data &amp; search</h3><p><span>SQL Server</span><span>Redis</span><span>OpenSearch</span><span>Chroma</span><span>BM25</span><span>kNN / vector search</span></p></div>
-          <div class="skill-row"><h3>AI engineering</h3><p><span>LangChain</span><span>LangGraph</span><span>MCP</span><span>RAG</span><span>Embeddings</span><span>Ollama</span><span>OpenRouter</span></p></div>
-          <div class="skill-row"><h3>Tools</h3><p><span>Docker Compose</span><span>Git</span><span>GitHub</span><span>SignalR</span><span>Swagger / OpenAPI</span></p></div>
+          <div class="skill-row"><h3 data-i18n="skills.languages">Languages</h3><p><span>C#</span><span>TypeScript</span><span>Python</span><span>JavaScript</span></p></div>
+          <div class="skill-row"><h3 data-i18n="skills.backend">Backend</h3><p><span>.NET / ASP.NET Core</span><span>Entity Framework Core</span><span>Dapper</span><span>MediatR</span><span>FluentValidation</span><span>REST APIs</span></p></div>
+          <div class="skill-row"><h3 data-i18n="skills.frontend">Frontend</h3><p><span>Angular</span><span>Angular Material</span><span>Bootstrap</span><span>Tailwind CSS</span><span>HTML</span><span>CSS</span></p></div>
+          <div class="skill-row"><h3 data-i18n="skills.data">Data &amp; search</h3><p><span>SQL Server</span><span>Redis</span><span>OpenSearch</span><span>Chroma</span><span>BM25</span><span>kNN / vector search</span></p></div>
+          <div class="skill-row"><h3 data-i18n="skills.ai">AI engineering</h3><p><span>LangChain</span><span>LangGraph</span><span>MCP</span><span>RAG</span><span>Embeddings</span><span>Ollama</span><span>OpenRouter</span></p></div>
+          <div class="skill-row"><h3 data-i18n="skills.tools">Tools</h3><p><span>Docker Compose</span><span>Git</span><span>GitHub</span><span>SignalR</span><span>Swagger / OpenAPI</span></p></div>
         </div>
       </div>
     </section>
 
     <section class="about-section" id="about">
       <div class="page-shell about-inner">
-        <div><p class="section-kicker">A LITTLE ABOUT ME <span>03 / 03</span></p><h2>Curious about the<br><em>whole system.</em></h2></div>
-        <div class="about-copy"><p>I’m a software developer based in Yemen with a B.Sc. in Information Technology from the University of Aden. I enjoy work that connects a thoughtful user experience to dependable backend and data design.</p><p>My projects span school operations, commerce, member management, database question answering, and Arabic search. I’m looking for a junior software developer role where I can contribute across the stack and keep growing as an engineer.</p><a class="quiet-link" href="https://github.com/RedhwanAdel" target="_blank" rel="noopener noreferrer">See all public repositories <span aria-hidden="true">↗</span></a></div>
+        <div><p class="section-kicker"><span data-i18n="about.kicker">A LITTLE ABOUT ME</span> <span data-i18n="about.count">03 / 03</span></p><h2 data-i18n="about.title" data-i18n-html>Curious about the<br><em>whole system.</em></h2></div>
+        <div class="about-copy"><p data-i18n="about.p1">I’m a software developer based in Yemen with a B.Sc. in Information Technology from the University of Aden. I enjoy work that connects a thoughtful user experience to dependable backend and data design.</p><p data-i18n="about.p2">My projects span school operations, commerce, member management, database question answering, and Arabic search. I’m looking for a junior software developer role where I can contribute across the stack and keep growing as an engineer.</p><a class="quiet-link" href="https://github.com/RedhwanAdel" target="_blank" rel="noopener noreferrer"><span data-i18n="about.allRepositories">See all public repositories</span> <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="page-shell contact-inner"><div><p class="section-kicker">CONTACT</p><h2 id="contact-title">Let’s talk about<br><em>good software.</em></h2></div><div class="contact-links"><a href="mailto:redhwan.adel96@gmail.com">redhwan.adel96@gmail.com <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/redhwan-adel-14376328b" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/RedhwanAdel" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
+      <div class="page-shell contact-inner"><div><p class="section-kicker" data-i18n="contact.kicker">CONTACT</p><h2 id="contact-title" data-i18n="contact.title" data-i18n-html>Let’s talk about<br><em>good software.</em></h2></div><div class="contact-links"><a href="mailto:redhwan.adel96@gmail.com"><span data-i18n="common.emailLabel">Email</span> <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/redhwan-adel-14376328b" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/RedhwanAdel" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="page-shell footer-inner"><a class="wordmark" href="#home"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a><p>Software Developer · Yemen</p><a href="#home">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="page-shell footer-inner"><a class="wordmark" href="#home"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a><p data-i18n="footer.role">Software Developer · Yemen</p><a href="#home" data-i18n="common.backTop">Back to top ↑</a></div></footer>
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

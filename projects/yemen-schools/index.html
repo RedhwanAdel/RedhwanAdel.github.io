@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="An engineering case study of the YemenSchools school operations platform." data-i18n-content="yemen.meta.description">
+  <meta property="og:title" content="YemenSchools V2 — Engineering Case Study | Redhwan Adel" data-i18n-content="yemen.meta.title">
+  <meta property="og:description" content="A source-based walkthrough of school structure, student, attendance, marks, reports, and system architecture." data-i18n-content="yemen.meta.description">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://redhwanadel.github.io/projects/yemen-schools/">
+  <title data-i18n="yemen.meta.title">YemenSchools V2 — Engineering Case Study | Redhwan Adel</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="wordmark" href="../../index.html" aria-label="Redhwan Adel, home" data-i18n-aria-label="nav.homeLabel"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-i18n-aria-label="nav.menuOpen"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainLabel">
+        <a href="../../index.html#work" data-i18n="common.allWork">All projects</a><a href="../../index.html#about" data-i18n="nav.about">About</a><a class="nav-contact" href="../../index.html#contact"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">↗</span></a>
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to Arabic" data-i18n-aria-label="nav.languageLabel" aria-pressed="false">العربية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero page-shell" aria-labelledby="case-title">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> <span data-i18n="yemen.eyebrow">ENGINEERING CASE STUDY · EDUCATION SOFTWARE</span></p>
+      <h1 id="case-title" data-i18n="yemen.title" data-i18n-html>YemenSchools <em>V2</em></h1>
+      <p class="case-lead" data-i18n="yemen.lead">A school operations platform that connects school setup and academic structure with student, attendance, marks, reporting, and communication workflows.</p>
+      <div class="case-actions"><a class="button button-dark" href="https://github.com/RedhwanAdel/YemenSchoolsV2" target="_blank" rel="noopener noreferrer"><span data-i18n="yemen.repositoryButton">Open source repository</span> <span aria-hidden="true">↗</span></a><span class="case-status" data-i18n="yemen.status">Public repository · No verified public demo</span></div>
+      <figure class="case-cover"><img src="../../images/yemenSchool.jpg" alt="YemenSchools Arabic public homepage" data-i18n-alt="yemen.coverAlt" width="1200" height="700"><figcaption data-i18n="yemen.coverCaption">A screenshot from the existing portfolio assets, showing the Arabic public landing page.</figcaption></figure>
+      <div class="case-facts" aria-label="Project facts" data-i18n-aria-label="yemen.factsLabel"><div><span data-i18n="common.role">Role</span><strong data-i18n="yemen.roleValue">Repository owner; the source includes the Angular client and ASP.NET Core API</strong></div><div><span data-i18n="common.projectStatus">Project status</span><strong data-i18n="yemen.status">Public repository · No verified public demo</strong></div></div>
+    </section>
+
+    <div class="case-layout page-shell">
+      <aside class="case-toc" aria-label="On this page" data-i18n-aria-label="common.caseNavigation">
+        <p data-i18n="common.onThisPage">On this page</p>
+        <nav aria-label="Case study sections" data-i18n-aria-label="common.caseNavigation">
+          <a href="#overview" data-i18n="toc.overview">Overview</a><a href="#problem" data-i18n="toc.problem">Problem</a><a href="#capabilities" data-i18n="toc.capabilities">Capabilities</a><a href="#architecture" data-i18n="toc.architecture">Architecture</a><a href="#model" data-i18n="toc.model">Data model</a><a href="#workflow" data-i18n="toc.workflow">Workflows</a><a href="#security" data-i18n="toc.security">Identity &amp; security</a><a href="#decisions" data-i18n="toc.decisions">Decisions &amp; limits</a><a href="#stack" data-i18n="toc.stack">Technologies</a><a href="#links" data-i18n="toc.links">Links</a>
+        </nav>
+      </aside>
+
+      <article class="case-article">
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <p class="section-kicker" data-i18n="toc.overview">OVERVIEW</p><h2 id="overview-title" data-i18n="yemen.overviewTitle">From separate records to a connected school workflow</h2>
+          <p data-i18n="yemen.overviewP1">The platform combines school administration, academic structure, and student records, with interfaces for administrators, teachers, and parents. Its public source is the YemenSchoolsV2 repository; the .NET solution and project namespaces still use YemenSchoolsV1.</p>
+          <p data-i18n="yemen.overviewP2">Angular routes call REST controllers under the api/[controller] route template. Controllers dispatch requests through MediatR to application handlers; repositories persist EF Core entities in SQL Server. The code is divided across API, Application, Domain, and Persistence projects.</p>
+        </section>
+
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <p class="section-kicker" data-i18n="toc.problem">THE PROBLEM</p><h2 id="problem-title" data-i18n="yemen.problemTitle">The problem the system addresses</h2>
+          <p data-i18n="yemen.problemP1">School operations depend on nested relationships: a student belongs to a school, year, and section; subjects connect to grades, sections, terms, and teachers; attendance and marks accumulate within that context. Each user needs a view shaped around their work while the academic record stays connected.</p>
+          <p data-i18n="yemen.problemP2">The implementation connects these tasks through a relational model and separate school, teacher, and parent experiences instead of treating every activity as a context-free record.</p>
+        </section>
+
+        <section class="case-section" id="capabilities" aria-labelledby="capabilities-title">
+          <p class="section-kicker" data-i18n="toc.capabilities">CAPABILITIES</p><h2 id="capabilities-title" data-i18n="yemen.capabilitiesTitle">Capabilities traced in source</h2>
+          <div class="case-feature-grid">
+            <article><span class="feature-index">01</span><h3 data-i18n="yemen.capStudentsTitle">Student records and family links</h3><p data-i18n="yemen.capStudents">Student holds a unique registration number, school, current year and section, and an AppUser account. The create workflow checks for a duplicate registration, creates the Identity user and student record, links their IDs, and can add parent links. A database unique index backs the registration check. ParentStudent records a relationship type and primary-contact flag and has a unique parent/student pair; StudentController also exposes profile updates, parent-link add/remove, and queries for a student with parents.</p></article>
+            <article><span class="feature-index">02</span><h3 data-i18n="yemen.capStructureTitle">School and academic structure</h3><p data-i18n="yemen.capStructure">School relates to city, region, academic years, teachers, and students. StageGrade links a stage to a grade; SchoolGrade identifies the grades a school offers. An academic year contains terms, and Section connects a school grade to a year.</p></article>
+            <article><span class="feature-index">03</span><h3 data-i18n="yemen.capTeachersTitle">Teachers and subject assignment</h3><p data-i18n="yemen.capTeachers">Teacher belongs to a school. SectionSubject links a section, subject-through-grade, term, and assigned teacher; marks use this assignment as their context. A section may also name a class teacher for attendance workflows.</p></article>
+            <article><span class="feature-index">04</span><h3 data-i18n="yemen.capReportsTitle">Reports and day-to-day activity</h3><p data-i18n="yemen.capReports">QuestPDF report services assemble student PDFs from school and student identity, grade/section/stage, subject results, score totals, attendance totals and percentage, plus signature fields. A separate school report includes school metadata and counts. The source also contains student daily logs, school news and reviews, and summary dashboards. Angular routes include public pages, school administration, teachers, and parent areas.</p></article>
+          </div>
+        </section>
+
+        <section class="case-section" id="architecture" aria-labelledby="architecture-title">
+          <p class="section-kicker" data-i18n="toc.architecture">ARCHITECTURE</p><h2 id="architecture-title" data-i18n="yemen.architectureTitle">System structure and data path</h2>
+          <figure class="architecture-figure" aria-describedby="yemen-architecture-caption">
+            <div class="architecture-flow" role="group" aria-label="Angular client to SQL Server architecture" data-i18n-aria-label="yemen.diagramAria">
+              <div class="architecture-node"><span class="node-index">01</span><strong data-i18n="yemen.archUi" data-i18n-html>Angular 18 client<br>Public · school admin<br>teacher · parent views</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">02</span><strong data-i18n="yemen.archApi" data-i18n-html>ASP.NET Core 8 API<br>REST controllers<br>Identity · SignalR hubs</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">03</span><strong data-i18n="yemen.archApp" data-i18n-html>Application layer<br>MediatR handlers<br>FluentValidation · DTOs</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">04</span><strong data-i18n="yemen.archData" data-i18n-html>Persistence layer<br>Repository contracts<br>EF Core mappings</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node architecture-node-dark"><span class="node-index">05</span><strong data-i18n="yemen.archDb" data-i18n-html>SQL Server<br>Identity and domain tables<br>EF Core migrations</strong></div>
+            </div>
+            <figcaption id="yemen-architecture-caption" data-i18n="yemen.architectureCaption">A representative request path from the UI to persistent data, with a separate real-time channel.</figcaption>
+            <div class="architecture-channel"><strong data-i18n="yemen.archDomain">The Domain project contains core entities used by application handlers and persistence mappings; it is a model dependency, not another network hop.</strong></div>
+            <div class="architecture-channel"><strong data-i18n="yemen.startup">At startup, the API applies EF Core migrations and runs the configured seed data path.</strong></div>
+            <div class="architecture-channel"><strong data-i18n="yemen.archSignal">SignalR: messaging and live presence</strong><span data-i18n="yemen.archSignalNote">The client connects to authorized hubs for messages and online users; the current presence tracker lives in process memory.</span></div>
+          </figure>
+        </section>
+
+        <section class="case-section" id="model" aria-labelledby="model-title">
+          <p class="section-kicker" data-i18n="toc.model">DATA MODEL</p><h2 id="model-title" data-i18n="yemen.modelTitle">Academic structure and relationships</h2>
+          <p data-i18n="yemen.modelP1">The structure begins with School and AcademicYear. StageGrade maps a Stage to a Grade; SchoolGrade assigns that grade to a particular school. A Section belongs to a school grade and academic year, while GradeSubject maps a subject onto the school grade.</p>
+          <p data-i18n="yemen.modelP2">SectionSubject represents a subject offering for one section and term, with an assigned teacher. A student stores current school, year, and section references, and marks point back to SectionSubject. That keeps an assessment tied to the teaching context rather than only to a subject name.</p>
+          <figure class="code-figure"><figcaption data-i18n="yemen.modelCodeCaption">Foreign keys make year and section context part of the student record.</figcaption><pre><code class="language-csharp">public class Student {<br>    public Guid SchoolId { get; set; }<br>    public Guid CurrentAcademicYearId { get; set; }<br>    public Guid CurrentSectionId { get; set; }<br>    public Guid UserId { get; set; }<br>}</code></pre></figure>
+        </section>
+
+        <section class="case-section" id="workflow" aria-labelledby="workflow-title">
+          <p class="section-kicker" data-i18n="toc.workflow">WORKFLOWS</p><h2 id="workflow-title" data-i18n="yemen.workflowTitle">Academic-year promotion, attendance, and marks</h2>
+          <h3 class="workflow-subhead" data-i18n="yemen.promotionTitle">Moving students into a new year and section</h3>
+          <p data-i18n="yemen.promotion">PromoteStudentsCommandHandler checks that student IDs and a destination year/section were supplied, loads the destination, then compares its start date with the current academic year of the first selected student. For IDs it finds, the repository updates each student's current-year and section references. The workflow does not create a separate promotion-history record, and the date check is based on the first selected student's year rather than validating each student's year independently.</p>
+          <h3 class="workflow-subhead" data-i18n="yemen.attendanceTitle">Daily attendance flow</h3>
+          <p data-i18n="yemen.attendanceP1">Under the api/[controller] route template, AttendanceController receives a date, section, and map of student statuses. It takes the teacher entity ID from the user's claims and sends CreateDailyAttendanceCommand. The handler first checks that no record exists for the same section and date, then loads the section and verifies the teacher is its assigned ClassTeacher.</p>
+          <p data-i18n="yemen.attendanceP2">After those checks, the handler creates one Attendance header containing date, section, teacher, and academic year, then maps each student/status pair to an AttendanceDetail. The repository saves the header and details through EF Core. An update path changes existing statuses, and monthly student-report queries are also present.</p>
+          <aside class="technical-callout"><strong data-i18n="yemen.attendanceNoteTitle">Implementation detail</strong><p data-i18n="yemen.attendanceNote">The current monthly report query filters AttendanceDetail.CreatedAt rather than the parent Attendance.Date. That distinction should be reviewed before treating the report as a precise historical attendance calendar.</p></aside>
+          <h3 class="workflow-subhead" data-i18n="yemen.marksTitle">Marks and reporting flow</h3>
+          <p data-i18n="yemen.marksP1">MarkController resolves the current teacher and sends a request with SectionSubjectId, assessment type, maximum score, and student scores. The handler checks that the subject assignment exists and that TeacherId matches the assigned teacher. It rejects creating another assessment with the same type for that assignment.</p>
+          <p data-i18n="yemen.marksP2">FluentValidation requires the IDs and assessment type, a positive MaxScore, a non-empty score map, and non-negative values. The repository then saves one Mark per student. Section reports group scores by assessment; subject reports compute percentages from summed scores and maximums and map them to grade labels.</p>
+          <aside class="technical-callout"><strong data-i18n="yemen.marksNoteTitle">Verified validation limit</strong><p data-i18n="yemen.marksNote">The validator does not require a student's score to be at most MaxScore; it only rejects negative scores. The transcript handler also returns a temporary "Section Placeholder" value. I include these details rather than presenting the reporting path as complete without limits.</p></aside>
+        </section>
+
+        <section class="case-section" id="security" aria-labelledby="security-title">
+          <p class="section-kicker" data-i18n="toc.security">IDENTITY &amp; SECURITY</p><h2 id="security-title" data-i18n="yemen.accessTitle">Accounts, authorization, and communication</h2>
+          <p data-i18n="yemen.accessP1">The application uses ASP.NET Core Identity with AppUser and AppRole backed by EF Core. The session login signs in with a persistent cookie and adds EntityId and UserType claims; the cookie is configured HttpOnly, Secure, and SameSite=None. Request localization is configured for en-US and ar-YE.</p>
+          <p data-i18n="yemen.accessP2">Specific handlers verify teacher identity and assignment when recording section attendance or subject marks, and the SignalR hubs carry Authorize. However, AppControllerBase does not apply Authorize, and several CRUD controllers I reviewed do not declare a controller-level role policy. I therefore do not describe the code as enforcing comprehensive authorization on every endpoint.</p>
+          <p data-i18n="yemen.accessP3">MessageHub creates an ordered group for two users, persists a message through its repository, and broadcasts the event to that group. PresenceTracker stores connections in a static ConcurrentDictionary, so multi-process deployment would need shared presence state.</p>
+          <p data-i18n="yemen.errors">MediatR, FluentValidation, and ValidationBehavior centralize request validation; ErrorHandlerMiddleware maps validation failures to 422, missing records to 404, and database update errors to 400 in a shared response envelope. The generic exception path includes the inner exception message and stack trace in the response, so that behavior should be reviewed before production use.</p>
+        </section>
+
+        <section class="case-section" id="decisions" aria-labelledby="decisions-title">
+          <p class="section-kicker" data-i18n="toc.decisions">DECISIONS &amp; LIMITS</p><h2 id="decisions-title" data-i18n="yemen.decisionsTitle">Engineering decisions and implementation limits</h2>
+          <div class="decision-list">
+            <article><span class="feature-index">01</span><div><h3 data-i18n="yemen.decision1Title">Feature-oriented request handlers</h3><p data-i18n="yemen.decision1">Grouping commands and queries around use cases, with thin controllers and MediatR, reduces direct coupling between the API and each workflow's implementation.</p></div></article>
+            <article><span class="feature-index">02</span><div><h3 data-i18n="yemen.decision2Title">Explicit EF Core relationships</h3><p data-i18n="yemen.decision2">Entity configuration defines foreign keys, delete behavior, and indexes; the unique student registration index prevents duplicates at the database layer.</p></div></article>
+            <article><span class="feature-index">03</span><div><h3 data-i18n="yemen.decision3Title">Generated report files</h3><p data-i18n="yemen.decision3">QuestPDF services build student and school PDFs from DTOs, keeping document composition in the persistence project rather than returning raw rows alone.</p></div></article>
+          </div>
+          <aside class="technical-callout"><strong data-i18n="yemen.limitsTitle">What I could not verify</strong><p data-i18n="yemen.limits">I could not find a separate public repository named YemenSchoolsV1; the public repository is YemenSchoolsV2, while the internal project names retain V1. I found no deployment workflow or dedicated test project in the source tree. Authorization coverage is also not comprehensive in the controllers reviewed.</p></aside>
+        </section>
+
+        <section class="case-section" id="stack" aria-labelledby="stack-title">
+          <p class="section-kicker" data-i18n="toc.stack">TECHNOLOGIES</p><h2 id="stack-title" data-i18n="yemen.stackTitle">Technologies and their roles</h2>
+          <div class="stack-groups">
+            <div><h3 data-i18n="yemen.stackBackend">Backend and application</h3><p data-i18n="yemen.stackBackendText">C# and ASP.NET Core 8 provide the REST API; MediatR routes commands and queries; FluentValidation checks requests; AutoMapper maps models.</p><div class="tag-list"><span dir="ltr">C#</span><span dir="ltr">ASP.NET Core 8</span><span dir="ltr">MediatR</span><span dir="ltr">FluentValidation</span><span dir="ltr">AutoMapper</span></div></div>
+            <div><h3 data-i18n="yemen.stackData">Data and identity</h3><p data-i18n="yemen.stackDataText">EF Core 8 and SQL Server persist the domain; Identity manages accounts and roles; EF Core migrations and QuestPDF support schema evolution and reporting.</p><div class="tag-list"><span dir="ltr">EF Core 8</span><span dir="ltr">SQL Server</span><span dir="ltr">ASP.NET Core Identity</span><span dir="ltr">QuestPDF</span></div></div>
+            <div><h3 data-i18n="yemen.stackRealtime">Frontend and real-time communication</h3><p data-i18n="yemen.stackRealtimeText">Angular 18 and TypeScript build the UI; SignalR supports messaging and presence; Angular Material, Bootstrap, Chart.js, and Swiper provide interface components.</p><div class="tag-list"><span dir="ltr">Angular 18</span><span dir="ltr">TypeScript</span><span dir="ltr">SignalR</span><span dir="ltr">Angular Material</span><span dir="ltr">Chart.js</span></div></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="links" aria-labelledby="links-title">
+          <p class="section-kicker" data-i18n="toc.links">LINKS</p><h2 id="links-title" data-i18n="yemen.linksTitle">Source and project links</h2>
+          <p data-i18n="yemen.repoNote">The reviewed source is the public YemenSchoolsV2 repository. I do not include a live demo link because I could not verify one.</p>
+          <ul class="source-links">
+            <li><a href="https://github.com/RedhwanAdel/YemenSchoolsV2" target="_blank" rel="noopener noreferrer" data-i18n="yemen.repoButton">YemenSchoolsV2 repository <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/RedhwanAdel/YemenSchoolsV2/blob/main/YemenSchoolsV1.Application/Features/Attendance/Commands/CreateDailyAttendance/CreateDailyAttendanceCommandHandler.cs" target="_blank" rel="noopener noreferrer" data-i18n="yemen.sourceAttendance">Attendance command handler</a></li>
+            <li><a href="https://github.com/RedhwanAdel/YemenSchoolsV2/blob/main/YemenSchoolsV1.Persistence/Data/YemenShoolsDbContext.cs" target="_blank" rel="noopener noreferrer" data-i18n="yemen.sourceDbContext">EF Core DbContext</a></li>
+            <li><a href="https://github.com/RedhwanAdel/YemenSchoolsV2#readme" target="_blank" rel="noopener noreferrer" data-i18n="yemen.readmeButton">README and local setup</a></li>
+          </ul>
+          <div class="case-end"><a class="quiet-link" href="../../index.html#work"><span data-i18n="common.allWork">All projects</span> <span aria-hidden="true">←</span></a><a class="project-link" href="../python-text-to-sql/"><span data-i18n="work.python.caseLink">Next case study: Python Text-to-SQL</span> <span aria-hidden="true">↗</span></a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="page-shell footer-inner"><a class="wordmark" href="../../index.html"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a><p data-i18n="footer.role">Software Developer · Yemen</p><a href="#main" data-i18n="common.backTop">Back to top ↑</a></div></footer>
+  <script src="../../i18n.js" defer></script>
+  <script src="../../script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="An engineering case study of a Python LangGraph Text-to-SQL agent with Chroma schema retrieval, MCP tools, SQLGlot validation, and reflection." data-i18n-content="python.meta.description">
+  <meta property="og:title" content="Python Text-to-SQL Agent — Engineering Case Study | Redhwan Adel" data-i18n-content="python.meta.title">
+  <meta property="og:description" content="A source-based walkthrough from schema indexing and retrieval to SQL validation, execution, critique, and reflection." data-i18n-content="python.meta.description">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://redhwanadel.github.io/projects/python-text-to-sql/">
+  <title data-i18n="python.meta.title">Python Text-to-SQL Agent — Engineering Case Study | Redhwan Adel</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="wordmark" href="../../index.html" aria-label="Redhwan Adel, home" data-i18n-aria-label="nav.homeLabel"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-i18n-aria-label="nav.menuOpen"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainLabel">
+        <a href="../../index.html#work" data-i18n="common.allWork">All projects</a><a href="../../index.html#about" data-i18n="nav.about">About</a><a class="nav-contact" href="../../index.html#contact"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">↗</span></a>
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to Arabic" data-i18n-aria-label="nav.languageLabel" aria-pressed="false">العربية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero page-shell" aria-labelledby="case-title">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> <span data-i18n="python.eyebrow">ENGINEERING CASE STUDY · SQL SCHEMA RETRIEVAL</span></p>
+      <h1 id="case-title" data-i18n="python.title" data-i18n-html>Agentic Text-to-SQL<br><em>with Python</em></h1>
+      <p class="case-lead" data-i18n="python.lead">A query engine that does not send the entire schema to the model at once: it indexes table definitions, retrieves an initial context, allows further exploration through MCP tools, then validates, executes, and reviews the generated SQL.</p>
+      <div class="case-actions"><a class="button button-dark" href="https://github.com/RedhwanAdel/text2sql-agent/tree/security/m8ven-remediation" target="_blank" rel="noopener noreferrer"><span data-i18n="python.repositoryButton">Open source repository</span> <span aria-hidden="true">↗</span></a><span class="case-status" data-i18n="python.status">Public repository · Full run needs a database and OpenRouter key</span></div>
+      <figure class="case-cover python-cover"><div class="python-cover-track"><span data-i18n="python.coverQuestion">Question</span><i aria-hidden="true">→</i><span data-i18n="python.coverRetrieve">Schema retrieval</span><i aria-hidden="true">→</i><span data-i18n="python.coverGenerate">SQL generation</span><i aria-hidden="true">→</i><span data-i18n="python.coverExecute">Validate &amp; execute</span><i aria-hidden="true">↺</i><span data-i18n="python.coverReview">Review</span></div><figcaption data-i18n="python.coverCaption">A diagram built from the actual execution components in the reviewed branch.</figcaption></figure>
+      <div class="case-facts" aria-label="Project facts" data-i18n-aria-label="python.factLabel"><div><span data-i18n="common.role">Role</span><strong data-i18n="python.roleValue">Repository owner; Python source includes agent, MCP, indexing, and Streamlit UI</strong></div><div><span data-i18n="common.projectStatus">Project status</span><strong data-i18n="python.status">Public repository · Full run needs a database and OpenRouter key</strong></div></div>
+    </section>
+
+    <div class="case-layout page-shell">
+      <aside class="case-toc" aria-label="On this page" data-i18n-aria-label="common.caseNavigation">
+        <p data-i18n="common.onThisPage">On this page</p>
+        <nav aria-label="Case study sections" data-i18n-aria-label="common.caseNavigation">
+          <a href="#overview" data-i18n="toc.overview">Overview</a><a href="#pipeline" data-i18n="toc.pipeline">Query pipeline</a><a href="#indexing" data-i18n="toc.index">Schema indexing</a><a href="#retrieval" data-i18n="toc.retrieve">Retrieval &amp; context</a><a href="#safety" data-i18n="toc.security">Safety boundary</a><a href="#feedback" data-i18n="toc.feedback">Review &amp; retry</a><a href="#decisions" data-i18n="toc.decisions">Decisions &amp; limits</a><a href="#stack" data-i18n="toc.stack">Technologies</a><a href="#links" data-i18n="toc.links">Links</a>
+        </nav>
+      </aside>
+
+      <article class="case-article">
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <p class="section-kicker" data-i18n="toc.overview">OVERVIEW</p><h2 id="overview-title" data-i18n="python.overviewTitle">Retrieve, explore, then validate</h2>
+          <p data-i18n="python.overviewP1">A natural-language question still needs database table, column, and key knowledge before it can become SQL. This project indexes the database schema and retrieves tables relevant to the question, then lets the model inspect further definitions before writing a query.</p>
+          <p data-i18n="python.overviewP2">The UI is Streamlit, orchestration is LangGraph, and database tools live in a separate MCP server that the app starts locally over stdio. The language model comes from OpenRouter through an OpenAI-compatible interface; embeddings are computed locally with FastEmbed.</p>
+        </section>
+
+        <section class="case-section" id="pipeline" aria-labelledby="pipeline-title">
+          <p class="section-kicker" data-i18n="toc.pipeline">QUERY PIPELINE</p><h2 id="pipeline-title" data-i18n="python.pipelineTitle">From question to answer: the real execution path</h2>
+          <figure class="architecture-figure" aria-describedby="python-pipeline-caption">
+            <div class="architecture-flow python-flow" role="group" aria-label="Text-to-SQL execution pipeline" data-i18n-aria-label="python.diagramAria">
+              <div class="architecture-node"><span class="node-index">01</span><strong data-i18n="python.flowQuestion" data-i18n-html>Streamlit<br>User question</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">02</span><strong data-i18n="python.flowGraph" data-i18n-html>LangGraph<br>Shared state and routes</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">03</span><strong data-i18n="python.flowRetrieve" data-i18n-html>Schema retrieval<br>MCP search_schema</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">04</span><strong data-i18n="python.flowGenerate" data-i18n-html>SQL generation<br>OpenRouter + tools</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">05</span><strong data-i18n="python.flowExecute" data-i18n-html>AST validation and execution<br>SQLGlot + SQLAlchemy</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node architecture-node-dark"><span class="node-index">06</span><strong data-i18n="python.flowPresent" data-i18n-html>Review and summary<br>Rows, answer, and history</strong></div>
+            </div>
+            <figcaption id="python-pipeline-caption" data-i18n="python.pipelineCaption">The run uses an index prepared earlier, then allows the model to request more schema before generation.</figcaption>
+            <div class="architecture-channel"><strong data-i18n="python.flowFeedback">Execution error or failed semantic review → correction feedback → another generation attempt within a configured limit</strong></div>
+          </figure>
+        </section>
+
+        <section class="case-section" id="indexing" aria-labelledby="indexing-title">
+          <p class="section-kicker" data-i18n="toc.index">SCHEMA INDEXING</p><h2 id="indexing-title" data-i18n="python.indexTitle">Index the schema before a question arrives</h2>
+          <p data-i18n="python.indexP1">scripts/index_schema.py reflects the database through SQLAlchemy. For SQL Server it reads column names, types, and nullability from INFORMATION_SCHEMA.COLUMNS, and uses the inspector for primary and foreign keys. It can fall back to SQLAlchemy inspection when INFORMATION_SCHEMA is unavailable, as with SQLite.</p>
+          <p data-i18n="python.indexP2">schema_indexer.py creates one document per table with its name, columns, types, nullability, primary key, and foreign-key references. It hashes the content together with the embedding model name, re-embeds new or changed tables, and removes deleted tables from persistent Chroma. schema_cache.json stores the hashes so indexing does not rebuild the entire collection on every run.</p>
+          <p data-i18n="python.indexP3">Embeddings use a multilingual FastEmbed model, which suits Arabic questions over an English schema. Retrieval combines semantic similarity with a small Arabic-to-English glossary for known business terms. That fixed glossary targets AdventureWorks-like data; it is not general domain understanding.</p>
+          <figure class="architecture-figure secondary-diagram" aria-label="Schema indexing pipeline" data-i18n-aria-label="python.indexDiagramAria">
+            <div class="architecture-flow indexing-flow" role="group" aria-label="Database metadata to persistent vector index" data-i18n-aria-label="python.indexDiagramAria">
+              <div class="architecture-node"><span class="node-index">A</span><strong data-i18n="python.indexFlow1" data-i18n-html>Database<br>Live schema</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">B</span><strong data-i18n="python.indexFlow2" data-i18n-html>Extract tables<br>Columns · PK · FK</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">C</span><strong data-i18n="python.indexFlow3" data-i18n-html>One document per table<br>Retrievable text</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node"><span class="node-index">D</span><strong data-i18n="python.indexFlow4" data-i18n-html>FastEmbed<br>Multilingual vector</strong></div><span class="architecture-arrow" aria-hidden="true">→</span>
+              <div class="architecture-node architecture-node-dark"><span class="node-index">E</span><strong data-i18n="python.indexFlow5" data-i18n-html>Persistent Chroma<br>Change hashes</strong></div>
+            </div>
+          </figure>
+        </section>
+
+        <section class="case-section" id="retrieval" aria-labelledby="retrieval-title">
+          <p class="section-kicker" data-i18n="toc.retrieve">RETRIEVAL &amp; CONTEXT</p><h2 id="retrieval-title" data-i18n="python.retrieveTitle">Reduce context without removing exploration</h2>
+          <p data-i18n="python.retrieveP1">retrieve_schema calls search_schema with k=10. The tool returns semantically similar table documents and may append keyword and Arabic glossary matches that were not already in the results. This becomes a seed context; it does not guarantee every needed table is present.</p>
+          <p data-i18n="python.retrieveP2">generate_sql gives that context to the model and binds three exploration tools: search schema, get one table definition, and list table names. The model can ask for more context within MAX_TOOL_CALLS. The execution tool is not bound during this phase; SQL runs in a separate graph node after generation.</p>
+          <p data-i18n="python.retrieveP3">Table documents include foreign-key lines, which give the model clues for joins. This repository has no separate RelationshipGraph class or column-level retrieval stage; relationships are embedded in each table document, and retrieval operates at table level.</p>
+          <div class="component-grid">
+            <article><span class="feature-index">01</span><h3><code dir="ltr">Schema indexer</code></h3><p data-i18n="python.componentIndexer">Reflects live metadata and performs incremental updates to the local Chroma collection.</p></article>
+            <article><span class="feature-index">02</span><h3><code dir="ltr">MCP schema tools</code></h3><p data-i18n="python.componentTools">Expose search_schema, get_table_schema, and list_tables to the agent.</p></article>
+            <article><span class="feature-index">03</span><h3><code dir="ltr">LangGraph state</code></h3><p data-i18n="python.componentState">Carries the question, schema context, SQL, execution rows, errors, iteration count, and visible history.</p></article>
+          </div>
+        </section>
+
+        <section class="case-section" id="safety" aria-labelledby="safety-title">
+          <p class="section-kicker" data-i18n="toc.security">SAFETY BOUNDARY</p><h2 id="safety-title" data-i18n="python.safetyTitle">A safety boundary before execution</h2>
+          <p data-i18n="python.safetyP1">The MCP execute_sql tool receives the generated query and calls is_safe_select. In the reviewed branch, SQLGlot parses it using the T-SQL dialect and requires one statement with a query root. It rejects parse failures, DML/DDL/Command nodes, SELECT INTO, NEXT VALUE FOR, OPENROWSET, OPENQUERY, OPENDATASOURCE, and remote server or catalog references.</p>
+          <p data-i18n="python.safetyP2">After validation, SQLAlchemy executes the SQL text and returns column names with up to 200 rows. The MCP boundary hides database-driver details from the agent. SQL Server settings request Encrypt=yes and TrustServerCertificate=no, and the documentation recommends a separate read-only database account.</p>
+          <aside class="technical-callout"><strong data-i18n="python.safetyNoteTitle">What this protects and what it does not prove</strong><p data-i18n="python.safetyNote">The AST guard rejects recognized mutation patterns, multiple statements, and remote data sources, but it is not a complete sandbox for every SQL function that might have side effects. The application does not enforce database permissions itself; it should run under a least-privilege read-only identity.</p></aside>
+        </section>
+
+        <section class="case-section" id="feedback" aria-labelledby="feedback-title">
+          <p class="section-kicker" data-i18n="toc.feedback">REVIEW &amp; RETRY</p><h2 id="feedback-title" data-i18n="python.feedbackTitle">Execution, critique, and another attempt</h2>
+          <p data-i18n="python.feedbackP1">After SQL generation, validate_execute runs the query through MCP. If the tool returns an error, the node records the attempt and routes to reflect. If execution succeeds, the graph moves to critique: a separate semantic review asks whether the query matches the user's intent or uses a misleading proxy table or invents a concept absent from the schema.</p>
+          <p data-i18n="python.feedbackP2">If critique rejects the query, reflect turns the error or critique into feedback and returns to generate_sql. MAX_REFLECTION_ITERATIONS bounds the loop. On an accepted result or when retries run out, summarize produces the final answer. Streamlit shows each prompt, SQL, result or error, critique and reflection note, plus a result table and natural-language answer.</p>
+          <div class="state-strip" aria-label="Agent states" data-i18n-aria-label="python.agentStates"><span>retrieve_schema</span><i aria-hidden="true">→</i><span>generate_sql</span><i aria-hidden="true">→</i><span>validate_execute</span><i aria-hidden="true">→</i><span>critique</span><i aria-hidden="true">↺</i><span>reflect</span><i aria-hidden="true">→</i><span>summarize</span></div>
+        </section>
+
+        <section class="case-section" id="decisions" aria-labelledby="decisions-title">
+          <p class="section-kicker" data-i18n="toc.decisions">DECISIONS &amp; LIMITS</p><h2 id="decisions-title" data-i18n="python.decisionsTitle">Engineering choices and trade-offs</h2>
+          <div class="decision-list">
+            <article><span class="feature-index">01</span><div><h3 data-i18n="python.decision1Title">Small initial context with schema tools</h3><p data-i18n="python.decision1">Semantic retrieval avoids putting the entire schema into every prompt, while MCP tools let the model expand its context when needed. The trade-off is that seed-table quality and model exploration still affect query correctness.</p></div></article>
+            <article><span class="feature-index">02</span><div><h3 data-i18n="python.decision2Title">Persistent index with incremental updates</h3><p data-i18n="python.decision2">Table hashes avoid re-embedding the whole schema on every indexing run. The trade-off is operational: the indexing script must be run after database schema changes; updates are not streamed automatically.</p></div></article>
+            <article><span class="feature-index">03</span><div><h3 data-i18n="python.decision3Title">SQL parsing plus database permissions</h3><p data-i18n="python.decision3">SQLGlot adds an early rejection gate for risky patterns, but safe operation also depends on a limited database identity. This is defense in layers, not proof that every allowed read query is side-effect free.</p></div></article>
+          </div>
+          <aside class="technical-callout"><strong data-i18n="python.limitsTitle">Limits visible in the source</strong><p data-i18n="python.limits">Retrieval is table-level, not column-level. The public repository has no separate SchemaReader, DocumentBuilder, RelationshipGraph, EmbeddingService, or VectorRetriever classes: schema extraction and document construction sit in schema_indexer.py, embeddings use FastEmbed, and search is exposed through the MCP search_schema tool. Foreign keys are included in each table document. The Arabic glossary is small and domain-specific; database and model access depend on external configuration, and I found no verified public demo.</p></aside>
+        </section>
+
+        <section class="case-section" id="stack" aria-labelledby="stack-title">
+          <p class="section-kicker" data-i18n="toc.stack">TECHNOLOGIES</p><h2 id="stack-title" data-i18n="python.stackTitle">Technologies and their roles</h2>
+          <div class="stack-groups">
+            <div><h3 data-i18n="python.stackAgent">Agent orchestration and UI</h3><p data-i18n="python.stackAgentText">LangGraph builds the conditional workflow and attempt state; Streamlit accepts questions and displays traces and results; LangChain supplies the model and MCP interfaces.</p><div class="tag-list"><span dir="ltr">LangGraph</span><span dir="ltr">LangChain</span><span dir="ltr">Streamlit</span><span dir="ltr">MCP</span></div></div>
+            <div><h3 data-i18n="python.stackRetrieval">Retrieval and indexing</h3><p data-i18n="python.stackRetrievalText">SQLAlchemy reflects schemas and executes queries; FastEmbed generates local multilingual embeddings; Chroma stores a persistent vector index; JSON stores schema fingerprints.</p><div class="tag-list"><span dir="ltr">SQLAlchemy</span><span dir="ltr">FastEmbed</span><span dir="ltr">Chroma</span><span dir="ltr">JSON schema cache</span></div></div>
+            <div><h3 data-i18n="python.stackSafety">Generation and execution boundary</h3><p data-i18n="python.stackSafetyText">OpenRouter serves the language model; SQLGlot parses T-SQL for a read-query gate; MCP defines the tool boundary; pyodbc connects SQL Server, with SQLite available for a local sample.</p><div class="tag-list"><span dir="ltr">OpenRouter</span><span dir="ltr">SQLGlot</span><span dir="ltr">pyodbc</span><span dir="ltr">SQLite</span></div></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="links" aria-labelledby="links-title">
+          <p class="section-kicker" data-i18n="toc.links">LINKS</p><h2 id="links-title" data-i18n="python.linksTitle">Source and setup</h2>
+          <p data-i18n="python.repoNote">The public repository linked by this site is text2sql-agent. I reviewed security/m8ven-remediation because its SQL guard and connection setup are newer than main.</p>
+          <ul class="source-links">
+            <li><a href="https://github.com/RedhwanAdel/text2sql-agent" target="_blank" rel="noopener noreferrer" data-i18n="python.repoButton">Python Text-to-SQL repository <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/RedhwanAdel/text2sql-agent/tree/security/m8ven-remediation" target="_blank" rel="noopener noreferrer" data-i18n="python.branchButton">Reviewed source branch <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/RedhwanAdel/text2sql-agent/blob/security/m8ven-remediation/src/text2sql/agent/graph.py" target="_blank" rel="noopener noreferrer" data-i18n="python.sourceGraph">LangGraph definition</a></li>
+            <li><a href="https://github.com/RedhwanAdel/text2sql-agent/blob/security/m8ven-remediation/src/text2sql/db/schema_indexer.py" target="_blank" rel="noopener noreferrer" data-i18n="python.sourceIndexer">Schema indexing implementation</a></li>
+            <li><a href="https://github.com/RedhwanAdel/text2sql-agent/blob/security/m8ven-remediation/README.md" target="_blank" rel="noopener noreferrer" data-i18n="python.readmeButton">README and run instructions</a></li>
+          </ul>
+          <p class="run-note" data-i18n="python.runNote">Running it needs a database connection and OpenRouter key, then a schema indexing run and the Streamlit app.</p>
+          <div class="case-end"><a class="quiet-link" href="../../index.html#work"><span data-i18n="common.allWork">All projects</span> <span aria-hidden="true">←</span></a><a class="project-link" href="../yemen-schools/"><span data-i18n="work.yemen.title">Previous case study: YemenSchools</span> <span aria-hidden="true">↗</span></a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="page-shell footer-inner"><a class="wordmark" href="../../index.html"><span class="wordmark-icon">RA</span><span>Redhwan Adel</span></a><p data-i18n="footer.role">Software Developer · Yemen</p><a href="#main" data-i18n="common.backTop">Back to top ↑</a></div></footer>
+  <script src="../../i18n.js" defer></script>
+  <script src="../../script.js" defer></script>
+</body>
+</html>
